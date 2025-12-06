@@ -1,0 +1,203 @@
+/* Complete modal redesign with thumbnail gallery */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #00000033;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  padding: 20px;
+}
+
+.modalContent {
+  position: relative;
+  width: 50%;
+  height: 80%;
+  max-width: 1040px;
+  max-height: 749px;
+  background: white;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  background: #f4f6f8;
+  border: none;
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 100;
+}
+
+.closeBtn:hover {
+  background: #f4f6f8;
+
+  opacity: 0.8;
+}
+
+.closeBtn svg {
+  width: 12px;
+  height: 12px;
+  color: #251621;
+}
+.closeBtn svg:hover {
+  opacity: 0.8;
+}
+
+/* Main image container - takes up most of modal space */
+.mainImageContainer {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #ffffff;
+  padding: 27px 35px;
+  position: relative;
+}
+
+.mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Thumbnail gallery at bottom */
+.thumbnailGallery {
+  width: 100%;
+  padding: 16px 20px;
+  background: white;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  justify-content: center;
+  align-items: center;
+
+  /* border-top: 1px solid #e0e0e0; */
+}
+
+.thumbnail {
+  margin-top: -10px;
+  flex-shrink: 0;
+  width: 100px;
+  height: 70px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail:hover {
+  border-color: #a71b3c;
+  transform: scale(1.05);
+}
+
+/* Active thumbnail styling */
+.activeThumbnail {
+  border-color: #a71b3c;
+  /* box-shadow: 0 0 0 2px white, 0 0 0 4px #a71b3c; */
+}
+
+/* ========================= */
+@media (max-width: 768px) {
+  .modalContent {
+    width: 95%;
+    height: auto;
+    max-height: 92vh;
+    border-radius: 14px;
+  }
+
+  .thumbnail {
+    width: 70px;
+    height: 55px;
+  }
+}
+
+/* ========================= */
+/*       MOBILE VIEW         */
+/* ========================= */
+@media (max-width: 480px) {
+  .modalOverlay {
+    padding: 0;
+  }
+
+  .modalContent {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .closeBtn {
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .closeBtn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .mainImageContainer {
+    padding: 10px;
+  }
+
+  .mainImage {
+    object-fit: contain;
+  }
+
+  .thumbnailGallery {
+    padding: 12px;
+    gap: 10px;
+    height: 85px;
+  }
+
+  .thumbnail {
+    width: 55px;
+    height: 55px;
+    border-radius: 6px;
+  }
+}
+
+/* === Small phone (360px & below) === */
+@media (max-width: 360px) {
+  .thumbnail {
+    width: 48px;
+    height: 48px;
+  }
+
+  .thumbnailGallery {
+    gap: 6px;
+    height: 75px;
+  }
+}

@@ -1,0 +1,329 @@
+.container {
+  display: flex;
+  width: 1200px;
+  margin: auto;
+  margin-top: 60px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  /* background-color: #f8f9fa; */
+}
+
+/* LEFT SECTION */
+.leftSection {
+  flex: 0 0 580px;
+  background-color: #ffffff;
+  padding: 0px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.leftContent {
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #7d1f4d;
+}
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+}
+
+.heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.subheading {
+  font-size: 16px;
+  color: #666666;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+/* SOCIAL BUTTON */
+.socialButton {
+  width: 100%;
+  padding: 10px 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333333;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: all 0.2s;
+}
+
+/* DIVIDER */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 14px;
+  color: #999999;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background-color: #e0e0e0;
+}
+
+.dividerText {
+  padding: 0 16px;
+}
+
+/* FORM */
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #666666;
+  margin-bottom: 8px;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #333333;
+  background-color: #f8f9fa;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.passwordWrapper {
+  position: relative;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #999999;
+}
+
+/* REMEMBER + FORGOT */
+.rememberRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #666666;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.forgotLink {
+  font-size: 14px;
+  color: #666666;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* LOGIN BUTTON */
+.loginButton {
+  width: 100%;
+  padding: 12px;
+  background-color: #7d1f4d;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: all 0.2s;
+}
+
+/* SIGNUP ROW */
+.signupRow {
+  text-align: center;
+  font-size: 15px;
+  color: #666666;
+}
+
+.signupLink {
+  color: #1a1a1a;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+/* RIGHT SECTION */
+.rightSection {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0px;
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 1;
+  border-top-left-radius: 60px; /* top-left rounded */
+  border-bottom-right-radius: 60px; /* bottom-right rounded */
+  overflow: hidden;
+}
+
+.cityImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bannerTop {
+  position: absolute;
+  top: 14px;
+  right: 25px;
+  color: #ffffff;
+  text-align: right;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  max-width: 420px;
+}
+
+/* ============================
+   MOBILE & TABLET RESPONSIVE
+   ============================ */
+
+/* Max-width 1024px – Tablet */
+@media (max-width: 1024px) {
+  .container {
+    width: 100%;
+    padding: 20px;
+    margin-top: 30px;
+    flex-direction: column;
+  }
+
+  .leftSection {
+    width: 100%;
+    flex: unset;
+    padding: 20px 30px;
+  }
+
+  .rightSection {
+    width: 100%;
+    margin-top: 30px;
+    padding: 0;
+  }
+
+  .imageContainer {
+    max-width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 30px;
+  }
+
+  .bannerTop {
+    font-size: 18px;
+    right: 15px;
+    max-width: 300px;
+  }
+}
+
+/* Max-width 768px – Mobile */
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    flex-direction: column;
+  }
+
+  .leftSection {
+    padding: 110px 20px;
+    width: 100%;
+  }
+
+  .heading {
+    font-size: 20px;
+  }
+
+  .subheading {
+    font-size: 14px;
+  }
+
+  .socialButton {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+
+  .input {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .loginButton {
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  /* Hide Right Image on Small Phones (optional) */
+  .rightSection {
+    display: none;
+  }
+}
+
+/* Max-width 480px – Small Mobile */
+@media (max-width: 480px) {
+  .heading {
+    font-size: 18px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .signupRow {
+    font-size: 14px;
+  }
+}

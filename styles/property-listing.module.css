@@ -1,0 +1,296 @@
+.container {
+  background: white;
+  min-height: calc(100vh - 73px);
+  padding: 24px;
+  margin-bottom: 53px;
+}
+
+.wrapper {
+  grid-template-columns: 350px 1fr;
+  gap: 26px;
+  max-width: 1340px;
+  margin: 0 auto;
+  display: grid;
+}
+
+.mainContent {
+  position: sticky;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 10px 20px;
+  border: 1px solid #e6e9ed;
+  border-radius: 12px;
+  width: 100%;
+}
+
+.titleSection {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.titleSection > div {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  /* flex-direction: column; */
+}
+.propertyIcon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #697483;
+}
+.sortSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2px; /* small gap between label and dropdown */
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent; /* fixed border */
+  background-color: #f4f6f8;
+}
+
+.sortLabel {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  padding-left: 3px; /* remove invalid negative padding */
+}
+
+.sortDropdown {
+  font-size: 15px;
+
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%; /* 2 items per row on desktop */
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  font-size: 14px; /* pixel perfect font size */
+}
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Buttons Style */
+.pageBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 6px 16px; /* vertical & horizontal padding */
+  border: 1px solid #e0e0e0; /* light gray border */
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #000000;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Hover effect */
+.pageBtn:hover:not(.active):not(:disabled) {
+  background-color: #f3f3f3;
+}
+
+/* Active Page */
+.pageBtn.active {
+  background-color: #6c0443; /* purple */
+  color: #ffffff;
+  border-color: #6c0443;
+}
+
+/* Disabled Button */
+.pageBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Ellipsis */
+.dots {
+  padding: 0 4px;
+  color: #b0b0b0;
+}
+
+/* Optional: Previous/Next color */
+.pageBtn.prev,
+.pageBtn.next {
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .wrapper {
+    grid-template-columns: 240px 1fr;
+    gap: 16px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .pagination {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .pageBtn {
+    padding: 6px 12px;
+    font-size: 13px;
+    min-width: 36px;
+  }
+
+  .pageNumbers {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .wrapper {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .titleSection {
+    padding-bottom: 10px;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .header {
+    flex-direction: column; /* Stack items */
+    align-items: center; /* Center everything */
+    justify-content: center;
+    margin: auto;
+    width: 94%;
+    /* Space between items */
+  }
+
+  .sortSection {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .sortDropdown {
+    width: 100%;
+  }
+
+  /* Mobile pagination - compact version */
+  .pagination {
+    flex-direction: row; /* Keep in a single row */
+    flex-wrap: wrap; /* Allow wrapping if necessary */
+    justify-content: center; /* Center the pagination */
+    gap: 6px; /* Adjust gap as needed */
+  }
+
+  .pageNumbers {
+    order: 0;
+    width: auto; /* Fit content */
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .pageBtn {
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 32px;
+  }
+
+  /* Optional: Hide extra page numbers for smaller screens */
+  .pageNumbers .pageBtn:not(.active):nth-child(n + 4):nth-last-child(n + 4) {
+    display: none;
+  }
+
+  .dots {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 12px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+  }
+
+  /* .header {
+    padding: 10px;
+    width: 80%;
+    margin: 0;
+  } */
+
+  .title {
+    font-size: 16px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .pagination {
+    flex-direction: row; /* Keep in one row */
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pageBtn {
+    padding: 6px 8px;
+    font-size: 11px;
+    min-width: 28px;
+  }
+
+  .pageNumbers {
+    gap: 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pagination {
+    flex-direction: row; /* Keep in one row */
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .pageBtn {
+    padding: 4px 6px;
+    font-size: 10px;
+    min-width: 24px;
+  }
+}
